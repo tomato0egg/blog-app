@@ -1,8 +1,12 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 
-// 后端接口地址（前后端分离：前端 5173，后端 3000）
-const API_BASE = 'http://localhost:3000/api'
+// 后端接口地址：
+//   开发环境 → 连本地后端 http://localhost:3000/api
+//   生产环境 → 通过 Vite 环境变量 VITE_API_BASE 指定线上后端地址（部署时在 Vercel 配置）
+const API_BASE = import.meta.env.DEV
+  ? 'http://localhost:3000/api'
+  : (import.meta.env.VITE_API_BASE || '/api')
 
 // 个人博客的数据中心：所有文章 + 搜索/筛选状态都放在这里
 export const useBlogStore = defineStore('blog', () => {
