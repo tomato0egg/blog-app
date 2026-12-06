@@ -1,0 +1,29 @@
+@import './base.css';
+
+/* ============ 博客主题变量（在 base.css 基础上补充） ============ */
+:root {
+  --color-primary: #42b883;
+  --color-text-mute: #999;
+  --color-card-bg: #fff;
+  --radius: 8px;
+}
+
+/* ============ 全局重置与基础排版 ============ */
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 让 #app 占满整屏，布局交给 App.vue 的 .app-shell 处理 */
+#app {
+  min-height: 100vh;
+}
